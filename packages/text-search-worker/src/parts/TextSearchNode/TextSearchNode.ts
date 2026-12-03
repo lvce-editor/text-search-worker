@@ -26,7 +26,7 @@ export const textSearch = async (
     ...(openEditorPaths && { paths: openEditorPaths }),
     searchString: query,
   })
-  if (options.usePullBasedSearch && searchId && (scheme === '' || scheme === 'file')) {
+  if (searchId && options.usePullBasedSearch && (scheme === '' || scheme === 'file')) {
     const pullSearchOptions = {
       ripGrepArgs,
       searchDir: root,
@@ -43,7 +43,7 @@ export const textSearch = async (
     ripGrepArgs,
     searchDir: root,
   }
-  const result = await InvokeSearchProcess.invoke('TextSearch.search', actualOptions)
+  const result = (await InvokeSearchProcess.invoke('TextSearch.search', actualOptions)) as TextSearchCompletionResult
   return {
     limitHit: result.limitHit,
     results: result.results,

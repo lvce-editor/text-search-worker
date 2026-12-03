@@ -2,6 +2,7 @@ import { expect, jest, test } from '@jest/globals'
 import type { SearchResult } from '../src/parts/SearchResult/SearchResult.ts'
 import type { TextSearchCompletionResult } from '../src/parts/TextSearchCompletionResult/TextSearchCompletionResult.ts'
 import type { TextSearchOptions } from '../src/parts/TextSearchOptions/TextSearchOptions.ts'
+import type { TextSearchProvider } from '../src/parts/TextSearchProvider/TextSearchProvider.ts'
 import { textSearch } from '../src/parts/TextSearch/TextSearch.ts'
 import { set } from '../src/parts/TextSearchProviders/TextSearchProviders.ts'
 
@@ -25,7 +26,7 @@ test('textSearch - calls provider with correct arguments', async () => {
     useRegularExpression: false,
   }
 
-  const search = jest.fn(async (): Promise<TextSearchCompletionResult> => {
+  const search = jest.fn<TextSearchProvider>(async (): Promise<TextSearchCompletionResult> => {
     const results: readonly SearchResult[] = [
       { end: 0, lineNumber: 0, start: 0, text: 'result1', type: 1 },
       { end: 0, lineNumber: 0, start: 0, text: 'result2', type: 1 },
@@ -40,7 +41,6 @@ test('textSearch - calls provider with correct arguments', async () => {
   })
 
   const results = await textSearch(root, query, options, assetDir)
-  // @ts-ignore
   expect(search).toHaveBeenCalledWith('test', root, query, options, assetDir, undefined, undefined, undefined)
   expect(results).toEqual({
     limitHit: false,
@@ -81,7 +81,7 @@ test('textSearch - handles different protocols', async () => {
     useRegularExpression: false,
   }
 
-  const mockProvider = jest.fn(async (): Promise<TextSearchCompletionResult> => {
+  const mockProvider = jest.fn<TextSearchProvider>(async (): Promise<TextSearchCompletionResult> => {
     const results: readonly SearchResult[] = [{ end: 0, lineNumber: 0, start: 0, text: 'result', type: 1 }]
     return {
       limitHit: false,
@@ -94,6 +94,5 @@ test('textSearch - handles different protocols', async () => {
 
   await textSearch(root, query, options, assetDir)
 
-  // @ts-ignore
   expect(mockProvider).toHaveBeenCalledWith('http', root, query, options, assetDir, undefined, undefined, undefined)
 })

@@ -16,7 +16,7 @@ const toPath = (uri: string, expectedUrl?: URL): string => {
     if (expectedUrl && (url.protocol !== expectedUrl.protocol || url.host !== expectedUrl.host)) {
       return ''
     }
-    if (url.protocol === 'file:' || expectedUrl) {
+    if (expectedUrl || url.protocol === 'file:') {
       return normalizeWindowsDrive(decodeURIComponent(url.pathname)).replaceAll('\\', '/')
     }
     return ''
