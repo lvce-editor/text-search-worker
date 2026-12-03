@@ -2,6 +2,7 @@ import { expect, test, jest } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as TextSearchNode from '../src/parts/TextSearchNode/TextSearchNode.ts'
 import * as TextSearchResultType from '../src/parts/TextSearchResultType/TextSearchResultType.ts'
+import { createTextSearchOptions } from '../test-fixtures/createTextSearchOptions.ts'
 
 test('textSearch - error', async () => {
   RendererWorker.registerMockRpc({
@@ -10,7 +11,7 @@ test('textSearch - error', async () => {
     },
   })
 
-  await expect(TextSearchNode.textSearch('', '/test', 'abc', {} as any)).rejects.toThrow(new TypeError('x is not a function'))
+  await expect(TextSearchNode.textSearch('', '/test', 'abc', createTextSearchOptions())).rejects.toThrow(new TypeError('x is not a function'))
 })
 
 test('textSearch', async () => {
@@ -37,7 +38,7 @@ test('textSearch', async () => {
     'SearchProcess.invoke': handler,
   })
 
-  expect(await TextSearchNode.textSearch('', '/test', 'abc', {} as any)).toEqual({
+  expect(await TextSearchNode.textSearch('', '/test', 'abc', createTextSearchOptions())).toEqual({
     limitHit: false,
     results: [
       {
@@ -68,7 +69,7 @@ test('textSearch', async () => {
           '--stats',
           '--json',
           '--threads',
-          'undefined',
+          '1',
           '--ignore-case',
           '--fixed-strings',
           '--',
@@ -87,7 +88,7 @@ test('textSearch - returns no results when only open editors is enabled without 
     'SearchProcess.invoke': handler,
   })
 
-  await expect(TextSearchNode.textSearch('', '/test', 'abc', { openEditorUris: [] } as any)).resolves.toEqual({
+  await expect(TextSearchNode.textSearch('', '/test', 'abc', createTextSearchOptions({ openEditorUris: [] }))).resolves.toEqual({
     limitHit: false,
     results: [],
   })
@@ -104,9 +105,14 @@ test('textSearch - limits results to open editors inside the workspace', async (
   })
 
   await expect(
-    TextSearchNode.textSearch('', '/test', 'abc', {
-      openEditorUris: ['file:///test/src/app.ts', 'file:///outside/app.ts'],
-    } as any),
+    TextSearchNode.textSearch(
+      '',
+      '/test',
+      'abc',
+      createTextSearchOptions({
+        openEditorUris: ['file:///test/src/app.ts', 'file:///outside/app.ts'],
+      }),
+    ),
   ).resolves.toEqual({
     limitHit: false,
     results: [],
@@ -123,7 +129,7 @@ test('textSearch - limits results to open editors inside the workspace', async (
           '--stats',
           '--json',
           '--threads',
-          'undefined',
+          '1',
           '--ignore-case',
           '--fixed-strings',
           '--',
@@ -146,7 +152,7 @@ test('textSearch - pull based (file scheme)', async () => {
     'file',
     '/test',
     'abc',
-    {
+    createTextSearchOptions({
       defaultExcludes: [],
       exclude: '',
       isCaseSensitive: false,
@@ -154,7 +160,7 @@ test('textSearch - pull based (file scheme)', async () => {
       useIgnoreFiles: false,
       usePullBasedSearch: true,
       useRegularExpression: false,
-    } as any,
+    }),
     undefined,
     undefined,
     'search-1',

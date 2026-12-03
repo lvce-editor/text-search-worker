@@ -1,8 +1,9 @@
 import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as TextSearchMemory from '../src/parts/TextSearchMemory/TextSearchMemory.ts'
+import { createTextSearchOptions } from '../test-fixtures/createTextSearchOptions.ts'
 
-const options = {} as any
+const options = createTextSearchOptions()
 
 test('textSearch - uses the completion result API', async () => {
   const completion = { limitHit: true, results: [] }
@@ -39,9 +40,9 @@ test('textSearch - filters memory search results to open editor files', async ()
     { end: 4, lineNumber: 1, start: 0, text: 'auth', type: 2 },
   ]
   const completion = { limitHit: true, results }
-  const searchOptions = {
+  const searchOptions = createTextSearchOptions({
     openEditorUris: ['memfs:///workspace/README.md'],
-  } as any
+  })
   using mockRpc = RendererWorker.registerMockRpc({
     'ExtensionHostTextSearch.textSearchMemory2': () => completion,
   })
@@ -62,9 +63,9 @@ test('textSearch - filters legacy memory search results to open editor files', a
     { end: 4, lineNumber: 1, start: 0, text: 'unopened.txt', type: 1 },
     { end: 4, lineNumber: 1, start: 0, text: 'auth', type: 2 },
   ]
-  const searchOptions = {
+  const searchOptions = createTextSearchOptions({
     openEditorUris: ['memfs:///workspace/README.md'],
-  } as any
+  })
   using mockRpc = RendererWorker.registerMockRpc({
     'ExtensionHostTextSearch.textSearchMemory': () => results,
     'ExtensionHostTextSearch.textSearchMemory2': () => undefined,

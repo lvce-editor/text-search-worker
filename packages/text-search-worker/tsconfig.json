@@ -1,11 +1,13 @@
 {
   "compilerOptions": {
+    "noFallthroughCasesInSwitch": true,
+    "libReplacement": false,
     "lib": ["esnext", "webworker"],
     "checkJs": true,
     "target": "esnext",
     "types": ["node"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "skipLibCheck": false,
     "noEmit": true,
     "allowSyntheticDefaultImports": true,
@@ -24,5 +26,5 @@
     "noImplicitOverride": true,
     "noUncheckedIndexedAccess": false
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "test-fixtures"]
 }

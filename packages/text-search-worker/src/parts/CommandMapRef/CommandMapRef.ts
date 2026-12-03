@@ -1,1 +1,5 @@
-export const commandMapRef: Record<string, (...args: readonly any[]) => any> = Object.create(null)
+import type { RendererWorker } from '@lvce-editor/rpc-registry'
+
+type CommandMap = Parameters<typeof RendererWorker.initializeRendererWorkerForWorker>[0]
+
+export const commandMapRef: CommandMap = Object.create(null)

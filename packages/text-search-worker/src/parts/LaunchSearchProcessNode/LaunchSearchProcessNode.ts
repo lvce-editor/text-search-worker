@@ -25,7 +25,6 @@ export const launchSearchProcessNode = async (): Promise<Rpc> => {
   }
   return LazyWebSocketRpcParent2.create({
     commandMap: CommandMapRef.commandMapRef,
-    // @ts-ignore
     type: 'search-process',
   })
 }

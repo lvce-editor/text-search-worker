@@ -24,7 +24,6 @@ export const textSearch = async (
   assetDir: string,
 ): Promise<TextSearchCompletionResult> => {
   try {
-    // @ts-ignore
     const result = await RendererWorker.invoke('ExtensionHostTextSearch.textSearchMemory2', scheme, root, query, options, assetDir)
     if (!result || !result.results) {
       throw new Error(`new api not supported`)
