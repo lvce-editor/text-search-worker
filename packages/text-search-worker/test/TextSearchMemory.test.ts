@@ -1,7 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as TextSearchMemory from '../src/parts/TextSearchMemory/TextSearchMemory.ts'
-import { createTextSearchOptions } from './createTextSearchOptions.ts'
+import { createTextSearchOptions } from '../test-fixtures/createTextSearchOptions.ts'
 
 const options = createTextSearchOptions()
 

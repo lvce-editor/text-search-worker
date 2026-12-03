@@ -1,7 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as TextSearchFetch from '../src/parts/TextSearchFetch/TextSearchFetch.ts'
-import { createTextSearchOptions } from './createTextSearchOptions.ts'
+import { createTextSearchOptions } from '../test-fixtures/createTextSearchOptions.ts'
 
 test('textSearch - calls ParentRpc with correct arguments', async () => {
   using mockRpc = RendererWorker.registerMockRpc({

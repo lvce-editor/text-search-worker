@@ -26,5 +26,5 @@
     "noImplicitOverride": true,
     "noUncheckedIndexedAccess": false
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "test-fixtures"]
 }

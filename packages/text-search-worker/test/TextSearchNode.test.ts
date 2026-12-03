@@ -2,7 +2,7 @@ import { expect, test, jest } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as TextSearchNode from '../src/parts/TextSearchNode/TextSearchNode.ts'
 import * as TextSearchResultType from '../src/parts/TextSearchResultType/TextSearchResultType.ts'
-import { createTextSearchOptions } from './createTextSearchOptions.ts'
+import { createTextSearchOptions } from '../test-fixtures/createTextSearchOptions.ts'
 
 test('textSearch - error', async () => {
   RendererWorker.registerMockRpc({
