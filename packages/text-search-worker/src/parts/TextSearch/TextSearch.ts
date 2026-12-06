@@ -3,6 +3,7 @@ import type { TextSearchOptions } from '../TextSearchOptions/TextSearchOptions.t
 import * as Assert from '../Assert/Assert.ts'
 import * as GetProtocol from '../GetProtocol/GetProtocol.ts'
 import { getTextSearchProvider } from '../GetTextSearchProvider/GetTextSearchProvider.ts'
+import * as TextSearchWithSession from '../TextSearchWithSession/TextSearchWithSession.ts'
 
 export const textSearch = async (
   root: string,
@@ -17,6 +18,10 @@ export const textSearch = async (
   Assert.string(query)
   const scheme = GetProtocol.getProtocol(root)
   const provider = getTextSearchProvider(scheme)
+  const { searchSessionId } = options
+  if (searchSessionId) {
+    return TextSearchWithSession.textSearchWithSession(searchSessionId, provider, scheme, root, query, options, assetDir, platform, searchId, uid)
+  }
   const results = await provider(scheme, root, query, options, assetDir, platform, searchId, uid)
   return results
 }

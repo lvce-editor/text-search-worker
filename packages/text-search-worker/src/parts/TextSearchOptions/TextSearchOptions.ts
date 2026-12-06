@@ -13,6 +13,9 @@ export interface TextSearchOptions {
   readonly query: string
   readonly root: string
   readonly scheme: string
+  // When set, the results of the previous search in this session are reused to refine
+  // the results when the query is extended, instead of running ripgrep again.
+  readonly searchSessionId?: string
 
   readonly threads: number
 
