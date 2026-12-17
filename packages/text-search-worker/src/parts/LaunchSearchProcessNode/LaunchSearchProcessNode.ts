@@ -10,7 +10,7 @@ export const launchSearchProcessNode = async (): Promise<Rpc> => {
       readonly protocols: string[]
       readonly url: string
     }
-    return WebSocketRpcParent.create({
+    return await WebSocketRpcParent.create({
       commandMap: CommandMapRef.commandMapRef,
       webSocket: new WebSocket(url, protocols),
     })
