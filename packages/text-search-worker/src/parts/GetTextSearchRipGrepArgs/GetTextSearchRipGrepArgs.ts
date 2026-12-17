@@ -8,7 +8,7 @@ export const getRipGrepArgs = ({
   include,
   isCaseSensitive,
   matchWholeWord,
-  paths,
+  paths = ['.'],
   searchString,
   threads,
   useIgnoreFiles = true,
@@ -73,6 +73,6 @@ export const getRipGrepArgs = ({
     ripGrepArgs.push('--')
     ripGrepArgs.push(searchString)
   }
-  ripGrepArgs.push(...(paths || ['.']))
+  ripGrepArgs.push(...paths)
   return ripGrepArgs
 }
