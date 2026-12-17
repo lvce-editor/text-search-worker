@@ -53,12 +53,12 @@ test('textSearch - calls provider with correct arguments', async () => {
 
 test('textSearch - throws error for non-string root', async () => {
   // @ts-expect-error intentionally passing wrong type
-  await expect(textSearch(123, 'query', {}, '/assets')).rejects.toThrow()
+  await expect(textSearch(123, 'query', {}, '/assets')).rejects.toThrow('expected value to be of type string')
 })
 
 test('textSearch - throws error for non-string query', async () => {
   // @ts-expect-error intentionally passing wrong type
-  await expect(textSearch('file:///path', 123, {}, '/assets')).rejects.toThrow()
+  await expect(textSearch('file:///path', 123, {}, '/assets')).rejects.toThrow('expected value to be of type string')
 })
 
 test('textSearch - handles different protocols', async () => {
