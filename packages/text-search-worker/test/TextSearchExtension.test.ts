@@ -44,8 +44,8 @@ test('textSearch - extension search', async () => {
   }
 
   const result = await TextSearchExtension.textSearch('xyz', 'xyz://', 'abc')
-  expect(result).toEqual(mockResults)
-  expect(mockRpc.invocations).toEqual([
+  expect(result).toStrictEqual(mockResults)
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ExtensionHostTextSearch.executeTextSearchProvider',
       'xyz',
@@ -64,7 +64,7 @@ test('textSearch - extension search error', async () => {
   })
 
   await expect(TextSearchExtension.textSearch('xyz', 'xyz://', 'abc')).rejects.toThrow(new TypeError('x is not a function'))
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ExtensionHostTextSearch.executeTextSearchProvider',
       'xyz',
@@ -79,8 +79,8 @@ test('preserves remote search roots, options, and result limits', async () => {
   const result = { limitHit: true, results: [] }
   using mockRpc = RendererWorker.registerMockRpc({ 'ExtensionHostTextSearch.executeTextSearchProvider': () => result })
   const options = { exclude: 'node_modules', include: '*.ts', isCaseSensitive: true, threads: 1, useRegularExpression: true }
-  await expect(TextSearchExtension.textSearch('remote-ssh', 'remote-ssh://host/work', 'query', options)).resolves.toEqual(result)
-  expect(mockRpc.invocations).toEqual([
+  await expect(TextSearchExtension.textSearch('remote-ssh', 'remote-ssh://host/work', 'query', options)).resolves.toStrictEqual(result)
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ExtensionHostTextSearch.executeTextSearchProvider',
       'remote-ssh',

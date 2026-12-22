@@ -16,6 +16,6 @@ test('handlePullResultsFound - forwards search process results to the view worke
 
   await HandlePullResultsFound.handlePullResultsFound(42, 'search-1')
 
-  expect(searchProcessRpc.invocations).toEqual([['TextSearch.getPullResults', 'search-1']])
-  expect(textSearchViewWorkerRpc.invocations).toEqual([['TextSearch.handlePullResultsFound', 42, 'search-1', results]])
+  expect(searchProcessRpc.invocations).toStrictEqual([['TextSearch.getPullResults', 'search-1']])
+  expect(textSearchViewWorkerRpc.invocations).toStrictEqual([['TextSearch.handlePullResultsFound', 42, 'search-1', results]])
 })

@@ -9,7 +9,7 @@ test('getRipGrepArgs - threads', () => {
       threads: 1,
       useRegularExpression: false,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     '--hidden',
     '--no-require-git',
     '--smart-case',
@@ -33,7 +33,7 @@ test('getRipGrepArgs - isCaseSensitive', () => {
       threads: 1,
       useRegularExpression: false,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     '--hidden',
     '--no-require-git',
     '--smart-case',
@@ -58,7 +58,7 @@ test('getRipGrepArgs - context lines', () => {
       threads: 1,
       useRegularExpression: false,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     '--hidden',
     '--no-require-git',
     '--smart-case',
@@ -96,7 +96,7 @@ test('getRipGrepArgs - useRegularExpression', () => {
       threads: 1,
       useRegularExpression: true,
     }),
-  ).toEqual(['--hidden', '--no-require-git', '--smart-case', '--stats', '--json', '--threads', '1', '--ignore-case', '--regexp', 'test', '.'])
+  ).toStrictEqual(['--hidden', '--no-require-git', '--smart-case', '--stats', '--json', '--threads', '1', '--ignore-case', '--regexp', 'test', '.'])
 })
 
 test('getRipGrepArgs - matchWholeWord', () => {
@@ -108,7 +108,7 @@ test('getRipGrepArgs - matchWholeWord', () => {
       threads: 1,
       useRegularExpression: false,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     '--hidden',
     '--no-require-git',
     '--smart-case',
@@ -134,7 +134,7 @@ test('getRipGrepArgs - exclude', () => {
       threads: 1,
       useRegularExpression: false,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     '--hidden',
     '--no-require-git',
     '--smart-case',
@@ -163,7 +163,7 @@ test('getRipGrepArgs - include', () => {
       threads: 1,
       useRegularExpression: false,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     '--hidden',
     '--no-require-git',
     '--smart-case',
@@ -192,7 +192,7 @@ test('getRipGrepArgs - include directory', () => {
       threads: 1,
       useRegularExpression: false,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     '--hidden',
     '--no-require-git',
     '--smart-case',
@@ -221,7 +221,7 @@ test('getRipGrepArgs - explicit paths', () => {
     useRegularExpression: false,
   })
 
-  expect(result.slice(-2)).toEqual(['src/app.ts', 'README.md'])
+  expect(result.slice(-2)).toStrictEqual(['src/app.ts', 'README.md'])
 })
 
 test('getRipGrepArgs - default excludes when UseIgnoreFiles is enabled', () => {
@@ -234,7 +234,7 @@ test('getRipGrepArgs - default excludes when UseIgnoreFiles is enabled', () => {
       useIgnoreFiles: true,
       useRegularExpression: false,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     '--hidden',
     '--no-require-git',
     '--smart-case',
@@ -263,7 +263,7 @@ test('getRipGrepArgs - ignores ignore files when UseIgnoreFiles is disabled', ()
       useIgnoreFiles: false,
       useRegularExpression: false,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     '--hidden',
     '--no-require-git',
     '--smart-case',
@@ -290,7 +290,7 @@ test('getRipGrepArgs - merges default excludes and exclude value', () => {
       threads: 1,
       useRegularExpression: false,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     '--hidden',
     '--no-require-git',
     '--smart-case',
@@ -321,7 +321,7 @@ test('getRipGrepArgs - preserves search exclude glob patterns', () => {
       threads: 1,
       useRegularExpression: false,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     '--hidden',
     '--no-require-git',
     '--smart-case',

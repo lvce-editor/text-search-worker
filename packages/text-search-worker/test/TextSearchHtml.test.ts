@@ -8,6 +8,6 @@ test('textSearch - delegates html search to the renderer worker', async () => {
     'ExtensionHostTextSearch.textSearchHtml': () => results,
   })
 
-  await expect(TextSearchHtml.textSearch('html', 'html://workspace', 'test')).resolves.toEqual({ limitHit: false, results })
-  expect(mockRpc.invocations).toEqual([['ExtensionHostTextSearch.textSearchHtml', 'html', 'html://workspace', 'test']])
+  await expect(TextSearchHtml.textSearch('html', 'html://workspace', 'test')).resolves.toStrictEqual({ limitHit: false, results })
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionHostTextSearch.textSearchHtml', 'html', 'html://workspace', 'test']])
 })
