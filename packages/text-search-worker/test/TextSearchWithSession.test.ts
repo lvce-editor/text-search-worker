@@ -56,10 +56,10 @@ test('refines results of the previous search when typing another character', asy
   expect(provider).toHaveBeenCalledTimes(1)
   const result = await search('fileu')
   expect(provider).toHaveBeenCalledTimes(1)
-  expect(result).toEqual({ limitHit: false, results: fakeSearch('fileu') })
+  expect(result).toStrictEqual({ limitHit: false, results: fakeSearch('fileu') })
   const result2 = await search('fileur')
   expect(provider).toHaveBeenCalledTimes(1)
-  expect(result2).toEqual({ limitHit: false, results: fakeSearch('fileur') })
+  expect(result2).toStrictEqual({ limitHit: false, results: fakeSearch('fileur') })
 })
 
 test('searches again when the query is not an extension of the previous query', async () => {

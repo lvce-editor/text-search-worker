@@ -38,7 +38,7 @@ test('textSearch', async () => {
     'SearchProcess.invoke': handler,
   })
 
-  expect(await TextSearchNode.textSearch('', '/test', 'abc', createTextSearchOptions())).toEqual({
+  expect(await TextSearchNode.textSearch('', '/test', 'abc', createTextSearchOptions())).toStrictEqual({
     limitHit: false,
     results: [
       {
@@ -57,7 +57,7 @@ test('textSearch', async () => {
       },
     ],
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'SearchProcess.invoke',
       'TextSearch.search',
@@ -88,11 +88,11 @@ test('textSearch - returns no results when only open editors is enabled without 
     'SearchProcess.invoke': handler,
   })
 
-  await expect(TextSearchNode.textSearch('', '/test', 'abc', createTextSearchOptions({ openEditorUris: [] }))).resolves.toEqual({
+  await expect(TextSearchNode.textSearch('', '/test', 'abc', createTextSearchOptions({ openEditorUris: [] }))).resolves.toStrictEqual({
     limitHit: false,
     results: [],
   })
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('textSearch - limits results to open editors inside the workspace', async () => {
@@ -113,11 +113,11 @@ test('textSearch - limits results to open editors inside the workspace', async (
         openEditorUris: ['file:///test/src/app.ts', 'file:///outside/app.ts'],
       }),
     ),
-  ).resolves.toEqual({
+  ).resolves.toStrictEqual({
     limitHit: false,
     results: [],
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'SearchProcess.invoke',
       'TextSearch.search',
@@ -166,11 +166,11 @@ test('textSearch - pull based (file scheme)', async () => {
     'search-1',
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     limitHit: false,
     results: [],
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'SearchProcess.invoke',
       'TextSearch.searchPull',
@@ -192,6 +192,7 @@ test('textSearch - pull based (file scheme)', async () => {
         ],
         searchDir: '/test',
         searchId: 'search-1',
+        uid: undefined,
       },
     ],
   ])

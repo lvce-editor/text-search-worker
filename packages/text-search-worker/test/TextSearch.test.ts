@@ -42,7 +42,7 @@ test('textSearch - calls provider with correct arguments', async () => {
 
   const results = await textSearch(root, query, options, assetDir)
   expect(search).toHaveBeenCalledWith('test', root, query, options, assetDir, undefined, undefined, undefined)
-  expect(results).toEqual({
+  expect(results).toStrictEqual({
     limitHit: false,
     results: [
       { end: 0, lineNumber: 0, start: 0, text: 'result1', type: 1 },

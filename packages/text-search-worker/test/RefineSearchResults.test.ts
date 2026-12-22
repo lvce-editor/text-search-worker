@@ -80,7 +80,7 @@ const withoutText = (results: readonly SearchResult[]): readonly unknown[] => {
 }
 
 const expectRefinedToMatchFreshSearch = (refined: readonly SearchResult[], fresh: readonly SearchResult[]): void => {
-  expect(withoutText(refined)).toEqual(withoutText(fresh))
+  expect(withoutText(refined)).toStrictEqual(withoutText(fresh))
   for (let i = 0; i < refined.length; i++) {
     // the preview after the match can be slightly shorter when the rest of a long line is unknown
     expect(fresh[i].text.startsWith(refined[i].text)).toBe(true)
@@ -95,8 +95,8 @@ test('refineSearchResults - typing another character', () => {
   }
   const base = search(files, 'file', false)
   const refined = refineSearchResults('file', base, 'fileu', false)
-  expect(refined).toEqual(search(files, 'fileu', false))
-  expect(refined).toEqual([
+  expect(refined).toStrictEqual(search(files, 'fileu', false))
+  expect(refined).toStrictEqual([
     { end: 0, lineNumber: 0, start: 0, text: '/a.ts', type: 1 },
     expect.objectContaining({ endColumnIndex: 14, lineNumber: 1, startColumnIndex: 9 }),
     expect.objectContaining({ endColumnIndex: 26, lineNumber: 2, startColumnIndex: 21 }),
@@ -109,37 +109,37 @@ test('refineSearchResults - removes files without matches', () => {
     '/b.txt': ['abd'],
   }
   const refined = refineSearchResults('ab', search(files, 'ab', true), 'abd', true)
-  expect(refined).toEqual(search(files, 'abd', true))
+  expect(refined).toStrictEqual(search(files, 'abd', true))
   expect(refined?.[0].text).toBe('/b.txt')
 })
 
 test('refineSearchResults - prepending a character', () => {
   const files = { '/a.txt': ['xabc yabc abc', 'abc'] }
-  expect(refineSearchResults('abc', search(files, 'abc', true), 'yabc', true)).toEqual(search(files, 'yabc', true))
+  expect(refineSearchResults('abc', search(files, 'abc', true), 'yabc', true)).toStrictEqual(search(files, 'yabc', true))
 })
 
 test('refineSearchResults - case insensitive', () => {
   const files = { '/a.txt': ['Foo FOOBAR foobar fOoBaR', 'ΣΊΣΥΦΟΣ σίσυφος'] }
-  expect(refineSearchResults('foo', search(files, 'foo', false), 'fooB', false)).toEqual(search(files, 'fooB', false))
-  expect(refineSearchResults('σί', search(files, 'σί', false), 'σίσ', false)).toEqual(search(files, 'σίσ', false))
+  expect(refineSearchResults('foo', search(files, 'foo', false), 'fooB', false)).toStrictEqual(search(files, 'fooB', false))
+  expect(refineSearchResults('σί', search(files, 'σί', false), 'σίσ', false)).toStrictEqual(search(files, 'σίσ', false))
 })
 
 test('refineSearchResults - case sensitive does not match other case', () => {
   const files = { '/a.txt': ['Foo FOOBAR foobar fooBar'] }
-  expect(refineSearchResults('foo', search(files, 'foo', true), 'fooB', true)).toEqual(search(files, 'fooB', true))
+  expect(refineSearchResults('foo', search(files, 'foo', true), 'fooB', true)).toStrictEqual(search(files, 'fooB', true))
 })
 
 test('refineSearchResults - overlapping occurrences of the base query', () => {
   const files = { '/a.txt': ['aaaa', 'aaab aab', 'abab abab'] }
-  expect(refineSearchResults('aa', search(files, 'aa', true), 'aab', true)).toEqual(search(files, 'aab', true))
-  expect(refineSearchResults('aa', search(files, 'aa', true), 'aaa', true)).toEqual(search(files, 'aaa', true))
-  expect(refineSearchResults('ab', search(files, 'ab', true), 'abab', true)).toEqual(search(files, 'abab', true))
-  expect(refineSearchResults('b', search(files, 'b', true), 'bab', true)).toEqual(search(files, 'bab', true))
+  expect(refineSearchResults('aa', search(files, 'aa', true), 'aab', true)).toStrictEqual(search(files, 'aab', true))
+  expect(refineSearchResults('aa', search(files, 'aa', true), 'aaa', true)).toStrictEqual(search(files, 'aaa', true))
+  expect(refineSearchResults('ab', search(files, 'ab', true), 'abab', true)).toStrictEqual(search(files, 'abab', true))
+  expect(refineSearchResults('b', search(files, 'b', true), 'bab', true)).toStrictEqual(search(files, 'bab', true))
 })
 
 test('refineSearchResults - emoji', () => {
   const files = { '/a.txt': ['👍 ok 👍👍 ok'] }
-  expect(refineSearchResults('👍', search(files, '👍', true), '👍👍', true)).toEqual(search(files, '👍👍', true))
+  expect(refineSearchResults('👍', search(files, '👍', true), '👍👍', true)).toStrictEqual(search(files, '👍👍', true))
 })
 
 test('refineSearchResults - query must extend the previous query', () => {
@@ -175,7 +175,7 @@ test('refineSearchResults - long line keeps known preview', () => {
 
 test('refineSearchResults - line without line terminator', () => {
   const files = { '/a.txt': ['ab ab'] }
-  expect(refineSearchResults('ab', search(files, 'ab', true, ''), 'abc', true)).toEqual([])
+  expect(refineSearchResults('ab', search(files, 'ab', true, ''), 'abc', true)).toStrictEqual([])
 })
 
 test('refineSearchResults - falls back when the preview start cannot be computed', () => {
@@ -185,7 +185,7 @@ test('refineSearchResults - falls back when the preview start cannot be computed
 
 test('refineSearchResults - computes preview start of a new match position', () => {
   const files = { '/a.txt': ['z'.repeat(40) + 'b' + 'z'.repeat(20) + 'ab'] }
-  expect(refineSearchResults('b', search(files, 'b', true), 'ab', true)).toEqual(search(files, 'ab', true))
+  expect(refineSearchResults('b', search(files, 'b', true), 'ab', true)).toStrictEqual(search(files, 'ab', true))
 })
 
 test('refineSearchResults - unsupported results', () => {

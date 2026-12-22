@@ -11,8 +11,8 @@ test('textSearch - uses the completion result API', async () => {
     'ExtensionHostTextSearch.textSearchMemory2': () => completion,
   })
 
-  await expect(TextSearchMemory.textSearch('memfs', 'memfs://workspace', 'test', options, '/assets')).resolves.toEqual(completion)
-  expect(mockRpc.invocations).toEqual([['ExtensionHostTextSearch.textSearchMemory2', 'memfs', 'memfs://workspace', 'test', options, '/assets']])
+  await expect(TextSearchMemory.textSearch('memfs', 'memfs://workspace', 'test', options, '/assets')).resolves.toStrictEqual(completion)
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionHostTextSearch.textSearchMemory2', 'memfs', 'memfs://workspace', 'test', options, '/assets']])
 })
 
 test('textSearch - falls back to the legacy result API', async () => {
@@ -22,11 +22,11 @@ test('textSearch - falls back to the legacy result API', async () => {
     'ExtensionHostTextSearch.textSearchMemory2': () => undefined,
   })
 
-  await expect(TextSearchMemory.textSearch('memfs', 'memfs://workspace', 'test', options, '/assets')).resolves.toEqual({
+  await expect(TextSearchMemory.textSearch('memfs', 'memfs://workspace', 'test', options, '/assets')).resolves.toStrictEqual({
     limitHit: false,
     results,
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ExtensionHostTextSearch.textSearchMemory2', 'memfs', 'memfs://workspace', 'test', options, '/assets'],
     ['ExtensionHostTextSearch.textSearchMemory', 'memfs', 'memfs://workspace', 'test', options, '/assets'],
   ])
@@ -47,11 +47,11 @@ test('textSearch - filters memory search results to open editor files', async ()
     'ExtensionHostTextSearch.textSearchMemory2': () => completion,
   })
 
-  await expect(TextSearchMemory.textSearch('memfs', 'memfs:///workspace', 'test', searchOptions, '/assets')).resolves.toEqual({
+  await expect(TextSearchMemory.textSearch('memfs', 'memfs:///workspace', 'test', searchOptions, '/assets')).resolves.toStrictEqual({
     limitHit: true,
     results: results.slice(0, 2),
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ExtensionHostTextSearch.textSearchMemory2', 'memfs', 'memfs:///workspace', 'test', searchOptions, '/assets'],
   ])
 })
@@ -71,11 +71,11 @@ test('textSearch - filters legacy memory search results to open editor files', a
     'ExtensionHostTextSearch.textSearchMemory2': () => undefined,
   })
 
-  await expect(TextSearchMemory.textSearch('memfs', 'memfs:///workspace', 'test', searchOptions, '/assets')).resolves.toEqual({
+  await expect(TextSearchMemory.textSearch('memfs', 'memfs:///workspace', 'test', searchOptions, '/assets')).resolves.toStrictEqual({
     limitHit: false,
     results: results.slice(0, 2),
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ExtensionHostTextSearch.textSearchMemory2', 'memfs', 'memfs:///workspace', 'test', searchOptions, '/assets'],
     ['ExtensionHostTextSearch.textSearchMemory', 'memfs', 'memfs:///workspace', 'test', searchOptions, '/assets'],
   ])

@@ -11,7 +11,7 @@ test('invoke - uses the renderer worker on the web', async () => {
   })
 
   await expect(InvokeSearchProcess.invoke('TextSearch.search', { query: 'test' })).resolves.toBe('result')
-  expect(mockRpc.invocations).toEqual([['SearchProcess.invoke', 'TextSearch.search', { query: 'test' }]])
+  expect(mockRpc.invocations).toStrictEqual([['SearchProcess.invoke', 'TextSearch.search', { query: 'test' }]])
 })
 
 test('invoke - uses the direct search process rpc remotely', async () => {
@@ -21,5 +21,5 @@ test('invoke - uses the direct search process rpc remotely', async () => {
   })
 
   await expect(InvokeSearchProcess.invoke('TextSearch.search', { query: 'test' })).resolves.toBe('result')
-  expect(mockRpc.invocations).toEqual([['TextSearch.search', { query: 'test' }]])
+  expect(mockRpc.invocations).toStrictEqual([['TextSearch.search', { query: 'test' }]])
 })

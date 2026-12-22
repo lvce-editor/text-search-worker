@@ -10,13 +10,13 @@ test('getOpenEditorPaths - returns unique workspace-relative file paths', () => 
       'search-editor://1/Search',
       'file:///other/outside.ts',
     ]),
-  ).toEqual(['src/app.ts', 'docs/guide one.md'])
+  ).toStrictEqual(['src/app.ts', 'docs/guide one.md'])
 })
 
 test('getOpenEditorPaths - supports plain and Windows paths', () => {
-  expect(GetOpenEditorPaths.getOpenEditorPaths('/workspace/', ['/workspace/src/app.ts'])).toEqual(['src/app.ts'])
-  expect(GetOpenEditorPaths.getOpenEditorPaths('file:///C:/workspace', ['file:///C:/workspace/src/app.ts'])).toEqual(['src/app.ts'])
-  expect(GetOpenEditorPaths.getOpenEditorPaths('C:\\workspace', ['C:\\workspace\\src\\app.ts'])).toEqual(['src/app.ts'])
+  expect(GetOpenEditorPaths.getOpenEditorPaths('/workspace/', ['/workspace/src/app.ts'])).toStrictEqual(['src/app.ts'])
+  expect(GetOpenEditorPaths.getOpenEditorPaths('file:///C:/workspace', ['file:///C:/workspace/src/app.ts'])).toStrictEqual(['src/app.ts'])
+  expect(GetOpenEditorPaths.getOpenEditorPaths('C:\\workspace', ['C:\\workspace\\src\\app.ts'])).toStrictEqual(['src/app.ts'])
 })
 
 test('getOpenEditorPaths - supports virtual file system uris and excludes other schemes', () => {
@@ -27,9 +27,9 @@ test('getOpenEditorPaths - supports virtual file system uris and excludes other 
       'file:///workspace/unopened.txt',
       'search-editor://1/Search',
     ]),
-  ).toEqual(['README.md', 'src/app.ts'])
+  ).toStrictEqual(['README.md', 'src/app.ts'])
 })
 
 test('getOpenEditorPaths - rejects non-file uris for a plain path root and malformed schemes', () => {
-  expect(GetOpenEditorPaths.getOpenEditorPaths('/workspace', ['memfs:///workspace/app.ts', 'file://%'])).toEqual([])
+  expect(GetOpenEditorPaths.getOpenEditorPaths('/workspace', ['memfs:///workspace/app.ts', 'file://%'])).toStrictEqual([])
 })
