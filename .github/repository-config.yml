@@ -1,7 +1,7 @@
 version: 1
 requiredStatusChecks:
   - pr (ubuntu-24.04)
-  - pr (macos-15)
+  - pr (macos-26)
   - pr (windows-2025)
 settings:
   description: Text Search Worker
